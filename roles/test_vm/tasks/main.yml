@@ -93,6 +93,12 @@
     set_fact:
       verification_result: "{{ verification_result | combine({'Connection to the test VM instance' : 'ok' }) }}"
 
+  - name: Check if onegate is running from the VM
+    ansible.builtin.shell: >
+      onevm ssh --cmd "onegate vm show" {{ vm_id.stdout.split(':')[1] | trim }}
+    register: vm_onegate_result
+
+
 - name: Delete test VM
   ansible.builtin.shell: |
     onevm terminate --hard {{vm_id.stdout.split(':')[1]}}
