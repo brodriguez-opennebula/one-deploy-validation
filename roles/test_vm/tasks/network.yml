@@ -6,13 +6,9 @@
   become_user: oneadmin
   register: exec_onevnet_list_json
 
-- name: Get existing vnet JSON
-  ansible.builtin.set_fact:
-    vnet_list_json: "{{ exec_onevnet_list_json.stdout }}"
-
 - name: Set full resource facts
   ansible.builtin.set_fact:
-    vnet_names: "{{ vnet_list_json | ansible.builtin.json_query(_q_vnet_names) }}"
+    vnet_names: "{{ exec_onevnet_list_json.stdout | from_json | ansible.builtin.json_query(_q_vnet_names) }}"
   vars:
     _q_vnet_names: 'VNET_POOL.VNET[*].NAME'
 
